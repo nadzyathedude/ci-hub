@@ -1,5 +1,7 @@
 # CI Hub — AI Competitive Intelligence Hub
 
+[![CI](https://github.com/nadzyathedude/ci-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/nadzyathedude/ci-hub/actions/workflows/ci.yml)
+
 A production-grade multi-agent system for automated competitive intelligence. Monitors competitors via web scraping, news tracking, price monitoring, trend analysis, alerting, and weekly digest reports.
 
 ## Architecture

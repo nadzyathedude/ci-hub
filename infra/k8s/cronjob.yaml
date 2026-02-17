@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ci-hub-weekly-digest
+  labels:
+    app: ci-hub
+    component: digest
+spec:
+  schedule: "0 8 * * 0"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    metadata:
+      labels:
+        app: ci-hub
+        component: digest
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3600
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: digest
+              image: ci-hub:latest
+              command:
+                - python
+                - -m
+                - ci_hub.workflows.activities
+              args:
+                - generate-digest
+              envFrom:
+                - configMapRef:
+                    name: ci-hub-config
+                - secretRef:
+                    name: ci-hub-secrets
+              resources:
+                requests:
+                  cpu: 250m
+                  memory: 256Mi
+                limits:
+                  cpu: "1"
+                  memory: 512Mi
